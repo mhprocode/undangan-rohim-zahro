@@ -1,0 +1,253 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #2c3034;
+    background-color: #faf9f6;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  body.no-scroll {
+    overflow: hidden;
+  }
+}
+
+/* Typography Classes */
+.font-italiana {
+  font-family: 'Italiana', serif;
+}
+
+.font-cinzel {
+  font-family: 'Cinzel', serif;
+}
+
+.font-playfair {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-script {
+  font-family: 'Pinyon Script', cursive;
+}
+
+.font-sans {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-arabic {
+  font-family: 'Amiri', serif;
+}
+
+/* Luxury White Cards & Glass */
+.white-card {
+  background: #ffffff;
+  border: 1px solid #ede8df;
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.04);
+}
+
+.white-glass {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(220, 210, 195, 0.6);
+  box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.05);
+}
+
+/* White Luxury Buttons */
+.btn-white-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #ffffff;
+  color: #8c6734;
+  border: 1.5px solid #c5a059;
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  box-shadow: 0 4px 15px rgba(197, 160, 89, 0.15);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.btn-white-gold:hover {
+  background: #c5a059;
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(197, 160, 89, 0.35);
+  transform: translateY(-2px);
+}
+
+.btn-solid-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #c5a059 0%, #ad8542 100%);
+  color: #ffffff;
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  box-shadow: 0 4px 15px rgba(173, 133, 66, 0.25);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.btn-solid-gold:hover {
+  background: linear-gradient(135deg, #d1b866 0%, #b88d4c 100%);
+  box-shadow: 0 6px 20px rgba(173, 133, 66, 0.4);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Comprehensive Aesthetic Scroll Reveal & Entry Animation System
+   - Varian: fade-up, fade-down, fade-left, fade-right, zoom, flip, draw
+   - Silky smooth cubic-bezier(0.16, 1, 0.3, 1) Apple-grade transitions
+   - GPU-accelerated with translate3d & will-change
+   - Zero jitter, zero layout shift
+   ========================================================================== */
+.reveal-base,
+.scroll-reveal {
+  opacity: 0;
+  will-change: opacity, transform, filter;
+  transition-property: opacity, transform, filter;
+  transition-duration: var(--reveal-duration, 0.85s);
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Default / Fade Up */
+.reveal-fade-up,
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  filter: blur(4px);
+}
+
+/* Fade Down */
+.reveal-fade-down {
+  opacity: 0;
+  transform: translate3d(0, -22px, 0);
+  filter: blur(4px);
+}
+
+/* Fade Left (slides in smoothly from left) */
+.reveal-fade-left {
+  opacity: 0;
+  transform: translate3d(-30px, 0, 0);
+  filter: blur(3px);
+}
+
+/* Fade Right (slides in smoothly from right) */
+.reveal-fade-right {
+  opacity: 0;
+  transform: translate3d(30px, 0, 0);
+  filter: blur(3px);
+}
+
+/* Zoom / Soft Scale In */
+.reveal-zoom {
+  opacity: 0;
+  transform: scale(0.92) translate3d(0, 12px, 0);
+  filter: blur(4px);
+}
+
+/* 3D Perspective Flip In (Luxury Card Reveal) */
+.reveal-flip {
+  opacity: 0;
+  transform: perspective(1000px) rotateX(14deg) translate3d(0, 20px, 0);
+  filter: blur(3px);
+  transform-origin: center bottom;
+}
+
+/* Botanical Line Draw / Flourish expansion */
+.reveal-draw {
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition-property: opacity, transform;
+}
+
+/* Triggered State */
+.reveal-base.is-revealed,
+.scroll-reveal.revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1) rotateX(0) rotateY(0);
+  filter: blur(0);
+}
+
+.reveal-draw.is-revealed {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* Aesthetic Floating & Glow Micro-Animations */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(0.6deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 4px 15px rgba(197, 160, 89, 0.18);
+  }
+  50% {
+    box-shadow: 0 8px 24px rgba(197, 160, 89, 0.38);
+  }
+}
+
+@keyframes shimmerGlint {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 5s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+.shimmer-accent {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0) 100%);
+  background-size: 200% 100%;
+  animation: shimmerGlint 4s infinite linear;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #faf9f6;
+}
+::-webkit-scrollbar-thumb {
+  background: #d8d0c2;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a059;
+}
