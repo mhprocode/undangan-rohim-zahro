@@ -25,14 +25,11 @@
         </p>
       </div>
 
-      <!-- Bank Cards (Clean Pure White with 3D Flip v-reveal) -->
       <div class="space-y-5">
-        <!-- Rekening: BNI -->
         <div 
           v-reveal:flip="{ delay: 140 }" 
           class="bg-white border border-[#e8e3d8] rounded-3xl p-6 text-center shadow-sm hover:shadow-xl hover:border-gold-500 transition-all duration-500 relative overflow-hidden group"
         >
-          <!-- Corner Botanicals -->
           <BotanicalCorner customClass="absolute top-2.5 right-2.5 transform rotate-90 opacity-40 group-hover:opacity-70 transition-opacity" />
           <BotanicalCorner customClass="absolute bottom-2.5 left-2.5 transform -rotate-90 opacity-40 group-hover:opacity-70 transition-opacity" />
           <div 

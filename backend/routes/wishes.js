@@ -2,7 +2,6 @@ const express = require('express');
 const router = express.Router();
 const { getDatabase } = require('../database');
 
-// Helper to get current formatted time in WIB (Asia/Jakarta, UTC+7)
 function getWIBTimeString() {
   const now = new Date();
   const formatter = new Intl.DateTimeFormat('sv-SE', {
@@ -18,7 +17,6 @@ function getWIBTimeString() {
   return formatter.format(now).replace('T', ' ');
 }
 
-// GET /api/wishes - Get all wishes with pagination
 router.get('/', (req, res) => {
   try {
     const db = getDatabase();
@@ -44,7 +42,6 @@ router.get('/', (req, res) => {
   }
 });
 
-// GET /api/wishes/count - Get wish counts and attendance breakdown
 router.get('/count', (req, res) => {
   try {
     const db = getDatabase();
@@ -72,12 +69,10 @@ router.get('/count', (req, res) => {
   }
 });
 
-// POST /api/wishes - Create a new wish with explicit WIB time
 router.post('/', (req, res) => {
   try {
     const { name, attendance, message } = req.body;
 
-    // Validation
     if (!name || !name.trim()) {
       return res.status(400).json({ error: 'Nama harus diisi' });
     }
@@ -107,7 +102,6 @@ router.post('/', (req, res) => {
   }
 });
 
-// POST /api/wishes/:id/like - Like/Love a wish
 router.post('/:id/like', (req, res) => {
   try {
     const wishId = parseInt(req.params.id, 10);
@@ -135,7 +129,6 @@ router.post('/:id/like', (req, res) => {
   }
 });
 
-// POST /api/wishes/admin/verify - Verify admin password
 router.post('/admin/verify', (req, res) => {
   const { password } = req.body;
   if (password === 'rohimzahro') {
@@ -144,7 +137,6 @@ router.post('/admin/verify', (req, res) => {
   return res.status(401).json({ success: false, error: 'Password admin salah' });
 });
 
-// DELETE /api/wishes/:id - Delete a wish (Protected with admin password)
 router.delete('/:id', (req, res) => {
   try {
     const adminKey = req.headers['x-admin-key'] || req.headers['authorization']?.replace(/^Bearer\s+/i, '');
@@ -176,4 +168,3 @@ router.delete('/:id', (req, res) => {
 });
 
 module.exports = router;
-

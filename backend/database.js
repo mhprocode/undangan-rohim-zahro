@@ -27,7 +27,6 @@ function initializeDatabase() {
     );
   `);
 
-  // Migration: Add likes column if not present in existing databases
   try {
     const columns = db.pragma('table_info(wishes)');
     const hasLikes = columns.some(col => col.name === 'likes');

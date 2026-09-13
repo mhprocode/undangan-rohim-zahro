@@ -1,21 +1,17 @@
 <template>
   <section id="home" class="relative min-h-screen flex flex-col items-center justify-center text-center px-4 py-16 overflow-hidden bg-white">
-    <!-- Subtle Background Texture / Photo -->
     <div class="absolute inset-0 z-0">
       <img src="/galeri/10.jpeg" alt="Background" class="w-full h-full object-cover opacity-10 filter blur-[1px]" />
       <div class="absolute inset-0 bg-gradient-to-b from-white via-alabaster/90 to-white"></div>
     </div>
 
-    <!-- Frame Border Decor -->
     <div class="absolute inset-4 sm:inset-8 border border-[#e8e4dc]/70 pointer-events-none"></div>
 
     <div class="relative z-10 flex flex-col items-center max-w-md w-full">
-      <!-- Floral Bouquet Accent -->
       <div v-reveal:fade-down="{ delay: 50 }">
         <FloralBouquet size="sm" customClass="mb-2" />
       </div>
 
-      <!-- Section Tagline -->
       <span 
         v-reveal:fade-down="{ delay: 100 }"
         class="font-cinzel text-xs uppercase tracking-[0.4em] text-gold-700 font-semibold mb-6"
@@ -23,7 +19,6 @@
         THE WEDDING OF
       </span>
       
-      <!-- Couple Circular Frame with delicate white & gold accents + Floral Wreath -->
       <div 
         v-reveal:zoom="{ delay: 250 }"
         class="relative w-44 h-44 mb-8 animate-float-gentle"
@@ -37,7 +32,6 @@
         />
       </div>
 
-      <!-- Names (Groom First: Rohim & Zahro) -->
       <h1 
         v-reveal:fade-up="{ delay: 400 }"
         class="font-italiana text-5xl sm:text-6xl text-charcoal-900 font-normal leading-tight tracking-wide mb-2"
@@ -47,7 +41,6 @@
         <span>Zahro</span>
       </h1>
 
-      <!-- Date Badge -->
       <div 
         v-reveal:zoom="{ delay: 550 }"
         class="inline-flex items-center gap-2 mt-4 px-6 py-2.5 rounded-full bg-white border border-[#e5dfd3] shadow-sm text-charcoal-700 font-cinzel text-xs sm:text-sm font-semibold tracking-wider hover:border-gold-400 transition-colors"
@@ -56,7 +49,6 @@
         <span>Minggu, 18 Oktober 2026</span>
       </div>
 
-      <!-- Scroll Hint -->
       <a 
         v-reveal:fade-up="{ delay: 700 }"
         href="#mempelai" 

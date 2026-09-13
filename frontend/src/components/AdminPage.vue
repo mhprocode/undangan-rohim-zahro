@@ -1,6 +1,5 @@
 <template>
   <div class="min-h-screen bg-[#faf9f6] text-charcoal-900 font-sans pb-16">
-    <!-- Top Navigation Bar -->
     <header class="bg-white border-b border-[#e8e4dc] sticky top-0 z-30 shadow-xs">
       <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
@@ -39,7 +38,6 @@
       </div>
     </header>
 
-    <!-- 1. LOGIN GATE SCREEN (If not authenticated) -->
     <main v-if="!isAuthenticated" class="max-w-md mx-auto px-4 pt-12 sm:pt-20 animate-fade-in">
       <div class="bg-white rounded-3xl border border-[#e8e4dc] p-6 sm:p-9 shadow-lg text-center relative overflow-hidden">
         <div class="w-16 h-16 rounded-2xl bg-gold-50 text-gold-600 border border-gold-200 flex items-center justify-center mx-auto mb-4 text-2xl shadow-xs">
@@ -102,9 +100,7 @@
       </div>
     </main>
 
-    <!-- 2. AUTHENTICATED DASHBOARD -->
     <main v-else class="max-w-6xl mx-auto px-3.5 sm:px-6 pt-5 sm:pt-8 animate-fade-in">
-      <!-- Tabs Navigation (Responsive Pills) -->
       <div class="grid grid-cols-2 gap-2 mb-6 sm:flex sm:items-center sm:gap-3 border-b border-[#e2dcd2] pb-3">
         <button 
           type="button" 
@@ -131,7 +127,6 @@
         </button>
       </div>
 
-      <!-- Feedback Toast Notification -->
       <div 
         v-if="toastMessage" 
         class="fixed bottom-6 right-6 z-50 bg-charcoal-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-medium animate-fade-in border border-white/10 max-w-[90vw]"
@@ -140,9 +135,7 @@
         <span>{{ toastMessage }}</span>
       </div>
 
-      <!-- TAB 1: WHATSAPP SHARE GENERATOR -->
       <div v-if="activeTab === 'generator'" class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8">
-        <!-- Form Generator Column -->
         <div class="lg:col-span-6 space-y-5">
           <div class="bg-white rounded-3xl border border-[#e8e4dc] p-5 sm:p-7 shadow-xs">
             <div class="flex items-center gap-3 mb-5">
@@ -190,7 +183,6 @@
                 </span>
               </div>
 
-              <!-- Generated Link Display Box -->
               <div class="p-3.5 sm:p-4 rounded-2xl bg-alabaster border border-[#e2dcd2]">
                 <span class="text-xs font-semibold text-charcoal-700 uppercase tracking-wider block mb-1.5">
                   Tautan Undangan Personal:
@@ -211,7 +203,6 @@
                 </div>
               </div>
 
-              <!-- Action Buttons -->
               <div class="space-y-2.5 pt-2">
                 <a 
                   :href="whatsappUrl" 
@@ -248,9 +239,7 @@
           </div>
         </div>
 
-        <!-- Preview Column & History -->
         <div class="lg:col-span-6 space-y-5">
-          <!-- Message Preview Box -->
           <div class="bg-white rounded-3xl border border-[#e8e4dc] p-5 sm:p-7 shadow-xs">
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs sm:text-sm font-bold text-charcoal-800 uppercase tracking-wider">
@@ -266,7 +255,6 @@
             </div>
           </div>
 
-          <!-- Recent Guest Links Table -->
           <div class="bg-white rounded-3xl border border-[#e8e4dc] p-5 sm:p-7 shadow-xs">
             <div class="flex items-center justify-between mb-4">
               <h4 class="text-xs sm:text-sm font-bold text-charcoal-800 uppercase tracking-wider">
@@ -329,9 +317,7 @@
         </div>
       </div>
 
-      <!-- TAB 2: WISHES MODERATION -->
       <div v-if="activeTab === 'wishes'" class="space-y-5 sm:space-y-6">
-        <!-- Stats Row (Responsive 2 cols mobile, 4 cols desktop) -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div class="bg-white p-4 sm:p-5 rounded-2xl border border-[#e8e4dc] shadow-xs">
             <span class="text-xs font-bold text-charcoal-500 uppercase tracking-wider block">Total Ucapan</span>
@@ -351,7 +337,6 @@
           </div>
         </div>
 
-        <!-- Search & Filter Controls (100% Mobile Responsive) -->
         <div class="bg-white rounded-3xl border border-[#e8e4dc] p-4 sm:p-6 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <div class="relative w-full sm:w-80">
             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-charcoal-400 text-xs"></i>
@@ -390,7 +375,6 @@
           </div>
         </div>
 
-        <!-- Wishes List -->
         <div class="bg-white rounded-3xl border border-[#e8e4dc] p-5 sm:p-7 shadow-xs">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-5">
             <h3 class="text-lg sm:text-xl font-bold text-charcoal-900 leading-snug">
@@ -418,12 +402,10 @@
               class="p-4 sm:p-5 rounded-2xl bg-alabaster border border-[#e8e4dc] hover:border-gold-300 transition-all flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4"
             >
               <div class="flex items-start gap-3 sm:gap-3.5 min-w-0 flex-1">
-                <!-- Avatar Initial -->
                 <div class="w-10 h-10 rounded-xl bg-white border border-[#e0d9cb] text-gold-700 font-bold text-xs flex items-center justify-center flex-shrink-0 shadow-xs">
                   {{ getInitials(wish.name) }}
                 </div>
 
-                <!-- Wish Content -->
                 <div class="min-w-0 flex-1">
                   <div class="flex flex-wrap items-center gap-2 mb-1.5">
                     <h4 class="text-xs sm:text-sm font-bold text-charcoal-900">{{ wish.name }}</h4>
@@ -446,7 +428,6 @@
                 </div>
               </div>
 
-              <!-- Delete Action Button -->
               <div class="flex items-center justify-end sm:justify-start flex-shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#ece6db]">
                 <button 
                   type="button" 
@@ -463,7 +444,6 @@
       </div>
     </main>
 
-    <!-- 3. DELETE CONFIRMATION MODAL -->
     <div 
       v-if="wishToDelete" 
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in"
@@ -512,14 +492,12 @@
 import { ref, reactive, computed, onMounted } from 'vue'
 import { wishesApi } from '../services/api'
 
-// Auth State
 const isAuthenticated = ref(false)
 const passwordInput = ref('')
 const showPassword = ref(false)
 const loginError = ref('')
 const isLoggingIn = ref(false)
 
-// Tab State: 'generator' | 'wishes'
 const activeTab = ref('generator')
 const toastMessage = ref('')
 
@@ -530,7 +508,6 @@ const showToast = (msg) => {
   }, 3000)
 }
 
-// Check session on mount
 onMounted(() => {
   const savedAuth = sessionStorage.getItem('rz_admin_session') || localStorage.getItem('rz_admin_session')
   if (savedAuth === 'rohimzahro') {
@@ -540,7 +517,6 @@ onMounted(() => {
   }
 })
 
-// Login handler
 const handleLogin = async () => {
   if (!passwordInput.value.trim()) return
   loginError.value = ''
@@ -566,7 +542,6 @@ const handleLogin = async () => {
   }
 }
 
-// Logout handler
 const handleLogout = () => {
   isAuthenticated.value = false
   sessionStorage.removeItem('rz_admin_session')
@@ -574,9 +549,6 @@ const handleLogout = () => {
   showToast('Anda telah keluar dari panel admin.')
 }
 
-// ==========================================
-// TAB 1: WHATSAPP SHARE GENERATOR LOGIC
-// ==========================================
 const guestInput = ref('')
 const phoneInput = ref('')
 const recentGuests = ref([])
@@ -600,7 +572,6 @@ const saveRecentGuestsToStorage = () => {
   }
 }
 
-// Generate path parameter e.g. "mhcode" or "urip+a15"
 const formattedGuestPath = computed(() => {
   const trimmed = guestInput.value.trim()
   if (!trimmed) return ''
@@ -693,7 +664,6 @@ const saveToRecentGuests = () => {
   const name = guestInput.value.trim()
   if (!name) return
 
-  // Prevent duplicate top item
   const existingIdx = recentGuests.value.findIndex(g => g.name.toLowerCase() === name.toLowerCase())
   if (existingIdx !== -1) {
     recentGuests.value.splice(existingIdx, 1)
@@ -706,7 +676,6 @@ const saveToRecentGuests = () => {
     timestamp: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
   })
 
-  // Keep max 30 items
   if (recentGuests.value.length > 30) {
     recentGuests.value.pop()
   }
@@ -735,9 +704,6 @@ const clearRecentGuests = () => {
   showToast('Riwayat tamu berhasil dibersihkan.')
 }
 
-// ==========================================
-// TAB 2: WISHES MODERATION LOGIC
-// ==========================================
 const wishes = ref([])
 const totalWishes = ref(0)
 const isLoadingWishes = ref(false)
@@ -778,12 +744,10 @@ const loadAllWishes = async () => {
 const filteredWishes = computed(() => {
   let list = wishes.value
 
-  // Attendance filter
   if (attendanceFilter.value !== 'all') {
     list = list.filter(w => w.attendance === attendanceFilter.value)
   }
 
-  // Search query
   if (searchQuery.value.trim()) {
     const q = searchQuery.value.toLowerCase().trim()
     list = list.filter(w => 
@@ -806,11 +770,9 @@ const confirmDeleteWish = async () => {
   const id = wishToDelete.value.id
   try {
     await wishesApi.deleteWish(id, 'rohimzahro')
-    // Remove from local list
     wishes.value = wishes.value.filter(w => w.id !== id)
     totalWishes.value = Math.max(0, totalWishes.value - 1)
-    
-    // Refresh stats
+
     const countsRes = await wishesApi.getCounts()
     stats.total = countsRes.data.total || 0
     stats.attendance = countsRes.data.attendance || stats.attendance

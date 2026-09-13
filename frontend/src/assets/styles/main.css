@@ -21,7 +21,6 @@
   }
 }
 
-/* Typography Classes */
 .font-italiana {
   font-family: 'Italiana', serif;
 }
@@ -46,7 +45,6 @@
   font-family: 'Amiri', serif;
 }
 
-/* Luxury White Cards & Glass */
 .white-card {
   background: #ffffff;
   border: 1px solid #ede8df;
@@ -61,7 +59,6 @@
   box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.05);
 }
 
-/* White Luxury Buttons */
 .btn-white-gold {
   display: inline-flex;
   align-items: center;
@@ -113,13 +110,6 @@
   transform: translateY(-2px);
 }
 
-/* ==========================================================================
-   Comprehensive Aesthetic Scroll Reveal & Entry Animation System
-   - Varian: fade-up, fade-down, fade-left, fade-right, zoom, flip, draw
-   - Silky smooth cubic-bezier(0.16, 1, 0.3, 1) Apple-grade transitions
-   - GPU-accelerated with translate3d & will-change
-   - Zero jitter, zero layout shift
-   ========================================================================== */
 .reveal-base,
 .scroll-reveal {
   opacity: 0;
@@ -130,7 +120,6 @@
   transition-delay: var(--reveal-delay, 0ms);
 }
 
-/* Default / Fade Up */
 .reveal-fade-up,
 .scroll-reveal {
   opacity: 0;
@@ -138,35 +127,30 @@
   filter: blur(4px);
 }
 
-/* Fade Down */
 .reveal-fade-down {
   opacity: 0;
   transform: translate3d(0, -22px, 0);
   filter: blur(4px);
 }
 
-/* Fade Left (slides in smoothly from left) */
 .reveal-fade-left {
   opacity: 0;
   transform: translate3d(-30px, 0, 0);
   filter: blur(3px);
 }
 
-/* Fade Right (slides in smoothly from right) */
 .reveal-fade-right {
   opacity: 0;
   transform: translate3d(30px, 0, 0);
   filter: blur(3px);
 }
 
-/* Zoom / Soft Scale In */
 .reveal-zoom {
   opacity: 0;
   transform: scale(0.92) translate3d(0, 12px, 0);
   filter: blur(4px);
 }
 
-/* 3D Perspective Flip In (Luxury Card Reveal) */
 .reveal-flip {
   opacity: 0;
   transform: perspective(1000px) rotateX(14deg) translate3d(0, 20px, 0);
@@ -174,7 +158,6 @@
   transform-origin: center bottom;
 }
 
-/* Botanical Line Draw / Flourish expansion */
 .reveal-draw {
   opacity: 0;
   transform: scaleX(0);
@@ -182,7 +165,6 @@
   transition-property: opacity, transform;
 }
 
-/* Triggered State */
 .reveal-base.is-revealed,
 .scroll-reveal.revealed {
   opacity: 1;
@@ -195,7 +177,6 @@
   transform: scaleX(1);
 }
 
-/* Aesthetic Floating & Glow Micro-Animations */
 @keyframes floatGentle {
   0%, 100% {
     transform: translateY(0px) rotate(0deg);
@@ -237,7 +218,6 @@
   animation: shimmerGlint 4s infinite linear;
 }
 
-/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }

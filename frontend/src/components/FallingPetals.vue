@@ -1,13 +1,11 @@
 <template>
   <div>
-    <!-- Falling Canvas -->
     <canvas 
       v-show="isEnabled" 
       ref="canvasRef" 
       class="fixed inset-0 pointer-events-none z-30 w-full h-full"
     ></canvas>
 
-    <!-- Floating Toggle Button -->
     <button 
       type="button"
       class="fixed bottom-20 md:bottom-8 left-5 z-40 h-10 px-3 rounded-full bg-white/95 backdrop-blur-md text-charcoal-700 border border-[#e2dcd2] shadow-[0_4px_18px_rgba(0,0,0,0.06)] flex items-center gap-2 cursor-pointer transition-all duration-300 hover:scale-105 hover:border-gold-500 text-xs font-cinzel font-medium"
@@ -30,7 +28,6 @@ const isEnabled = ref(true)
 let animationFrameId = null
 let particles = []
 
-// Particle Class for Soft White Jasmine Petals & Golden Sparkles
 class Petal {
   constructor(w, h, isFirst = false) {
     this.reset(w, h, isFirst)
@@ -39,17 +36,17 @@ class Petal {
   reset(w, h, isFirst = false) {
     this.x = Math.random() * w
     this.y = isFirst ? Math.random() * h : -20
-    this.size = Math.random() * 8 + 6 // Petal length
-    this.widthRatio = Math.random() * 0.4 + 0.35 // Aspect ratio
-    this.speedY = Math.random() * 0.8 + 0.4 // Very slow fall
-    this.speedX = (Math.random() - 0.5) * 0.4 // Gentle drift
+    this.size = Math.random() * 8 + 6
+    this.widthRatio = Math.random() * 0.4 + 0.35
+    this.speedY = Math.random() * 0.8 + 0.4
+    this.speedX = (Math.random() - 0.5) * 0.4
     this.rotation = Math.random() * Math.PI * 2
     this.rotationSpeed = (Math.random() - 0.5) * 0.015
     this.oscillationSpeed = Math.random() * 0.02 + 0.01
     this.oscillationDistance = Math.random() * 1.5 + 0.5
     this.oscillationStep = Math.random() * Math.PI * 2
     this.opacity = Math.random() * 0.4 + 0.3
-    this.isGoldSparkle = Math.random() < 0.25 // 25% golden glow particle
+    this.isGoldSparkle = Math.random() < 0.25
   }
 
   update(w, h) {
@@ -58,7 +55,6 @@ class Petal {
     this.y += this.speedY
     this.rotation += this.rotationSpeed
 
-    // Reset when off screen
     if (this.y > h + 20 || this.x < -30 || this.x > w + 30) {
       this.reset(w, h)
     }
@@ -70,7 +66,6 @@ class Petal {
     ctx.rotate(this.rotation)
 
     if (this.isGoldSparkle) {
-      // Golden Sparkle
       ctx.beginPath()
       ctx.arc(0, 0, this.size * 0.25, 0, Math.PI * 2)
       ctx.fillStyle = `rgba(197, 160, 89, ${this.opacity * 0.85})`
@@ -78,12 +73,10 @@ class Petal {
       ctx.shadowBlur = 6
       ctx.fill()
     } else {
-      // White Jasmine Petal shape
       ctx.beginPath()
       const rx = this.size * this.widthRatio
       const ry = this.size
       ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2)
-      // Soft pearlescent white/ivory with gradient
       const gradient = ctx.createLinearGradient(0, -ry, 0, ry)
       gradient.addColorStop(0, `rgba(255, 255, 255, ${this.opacity})`)
       gradient.addColorStop(0.7, `rgba(247, 244, 237, ${this.opacity * 0.85})`)
@@ -112,7 +105,6 @@ const initCanvas = () => {
   }
   window.addEventListener('resize', handleResize)
 
-  // Create 35 elegant petals
   particles = Array.from({ length: 35 }, () => new Petal(width, height, true))
 
   const render = () => {

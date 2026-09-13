@@ -1,9 +1,7 @@
 <template>
   <section id="mempelai" class="py-20 px-4 text-center bg-alabaster">
     <div class="max-w-md mx-auto">
-      <!-- Greeting Header -->
       <div class="mb-14">
-        <!-- Floral Header Ornament -->
         <div v-reveal:fade-down="{ delay: 50 }">
           <FloralBouquet size="md" customClass="mb-3" />
         </div>
@@ -31,14 +29,11 @@
         </div>
       </div>
 
-      <!-- Couple Cards (Groom First, Then Bride) with scroll reveal -->
       <div class="space-y-10">
-        <!-- 1. Mempelai Pria: ABD ROHIM (Slides smoothly from Left) -->
         <div 
           v-reveal:fade-left="{ delay: 120 }" 
           class="bg-white p-8 rounded-3xl border border-[#e8e4dc] shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-xl transition-all duration-500 flex flex-col items-center group relative overflow-hidden"
         >
-          <!-- Corner Botanicals -->
           <BotanicalCorner customClass="absolute top-2.5 left-2.5 opacity-40 group-hover:opacity-70 transition-opacity" />
           <BotanicalCorner customClass="absolute bottom-2.5 right-2.5 transform rotate-180 opacity-40 group-hover:opacity-70 transition-opacity" />
 
@@ -68,7 +63,6 @@
           </p>
         </div>
 
-        <!-- Botanical Divider between Couple (Soft Zoom & Draw) -->
         <div class="flex flex-col items-center justify-center">
           <span 
             v-reveal:zoom="{ delay: 200 }"
@@ -81,12 +75,10 @@
           </div>
         </div>
 
-        <!-- 2. Mempelai Wanita: Fatimatus Zahro (Slides smoothly from Right) -->
         <div 
           v-reveal:fade-right="{ delay: 180 }" 
           class="bg-white p-8 rounded-3xl border border-[#e8e4dc] shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-xl transition-all duration-500 flex flex-col items-center group relative overflow-hidden"
         >
-          <!-- Corner Botanicals -->
           <BotanicalCorner customClass="absolute top-2.5 right-2.5 transform rotate-90 opacity-40 group-hover:opacity-70 transition-opacity" />
           <BotanicalCorner customClass="absolute bottom-2.5 left-2.5 transform -rotate-90 opacity-40 group-hover:opacity-70 transition-opacity" />
 

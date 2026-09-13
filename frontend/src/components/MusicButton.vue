@@ -9,19 +9,16 @@
       :title="isPlaying ? 'Hentikan Musik' : 'Putar Musik'"
       aria-label="Kontrol Pemutar Musik"
     >
-      <!-- Animated Equalizer Bars when playing -->
       <div v-if="isPlaying" class="flex items-end gap-[2px] h-4 w-4">
         <span class="w-[2.5px] bg-gold-600 rounded-full animate-equalizer-1"></span>
         <span class="w-[2.5px] bg-gold-500 rounded-full animate-equalizer-2"></span>
         <span class="w-[2.5px] bg-gold-600 rounded-full animate-equalizer-3"></span>
         <span class="w-[2.5px] bg-gold-500 rounded-full animate-equalizer-4"></span>
       </div>
-      <!-- Static Disc Icon when paused -->
       <div v-else class="w-4 h-4 flex items-center justify-center text-charcoal-400">
         <i class="fa-solid fa-play text-xs"></i>
       </div>
 
-      <!-- Track Name & Status -->
       <div class="text-left leading-tight hidden sm:block">
         <span class="font-cinzel text-[10px] font-bold tracking-wider text-charcoal-800 block">
           Rohim & Zahro
@@ -31,7 +28,6 @@
         </span>
       </div>
 
-      <!-- Play / Pause Icon -->
       <span class="text-gold-700 group-hover:text-gold-900 transition-colors text-xs ml-0.5">
         <i :class="isPlaying ? 'fa-solid fa-circle-pause' : 'fa-solid fa-circle-play'"></i>
       </span>

@@ -4,22 +4,18 @@ import './assets/styles/main.css'
 
 const app = createApp(App)
 
-// Global custom directive for elegant non-jittery multi-variant scroll-reveal animation
 app.directive('reveal', {
   mounted(el, binding) {
     el.classList.add('reveal-base')
 
-    // Determine animation variant: fade-up (default), fade-down, fade-left, fade-right, zoom, flip, draw
     let animType = 'fade-up'
     let delay = 0
     let duration = null
 
-    // Check binding argument e.g. v-reveal:fade-left or v-reveal:zoom
     if (binding.arg) {
       animType = binding.arg
     }
 
-    // Check binding value e.g. v-reveal="{ type: 'fade-right', delay: 150 }" or v-reveal="150" or v-reveal="'zoom'"
     if (typeof binding.value === 'object' && binding.value !== null) {
       if (binding.value.type) animType = binding.value.type
       if (binding.value.delay) delay = binding.value.delay
@@ -46,7 +42,7 @@ app.directive('reveal', {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             el.classList.add('is-revealed')
-            el.classList.add('revealed') // backwards-compatible
+            el.classList.add('revealed')
             observer.unobserve(el)
           }
         })

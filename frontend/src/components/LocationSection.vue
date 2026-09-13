@@ -25,7 +25,6 @@
         </p>
       </div>
 
-      <!-- Map Card with 3D Flip v-reveal -->
       <div 
         v-reveal:flip="{ delay: 120 }" 
         class="bg-white rounded-3xl overflow-hidden shadow-sm border border-[#e8e3d8] hover:shadow-lg transition-all duration-500 relative"

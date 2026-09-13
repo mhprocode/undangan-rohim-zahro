@@ -22,7 +22,6 @@
           Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
         </p>
 
-        <!-- Floral Header Ornament -->
         <div v-reveal:fade-down="{ delay: 380 }">
           <FloralBouquet size="sm" customClass="mb-2" />
         </div>
@@ -58,5 +57,3 @@
 import FloralBouquet from './FloralBouquet.vue'
 import BotanicalDivider from './BotanicalDivider.vue'
 </script>
-
-

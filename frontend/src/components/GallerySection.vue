@@ -28,7 +28,6 @@
         </div>
       </div>
 
-      <!-- Photos Grid with staggered v-reveal:zoom -->
       <div class="grid grid-cols-2 gap-3 sm:gap-4">
         <div 
           v-for="(photo, index) in photos" 
@@ -49,7 +48,6 @@
         </div>
       </div>
 
-      <!-- Lightbox Modal -->
       <div 
         v-if="selectedPhoto" 
         class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in"

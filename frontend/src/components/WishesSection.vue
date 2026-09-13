@@ -28,7 +28,6 @@
         </div>
       </div>
 
-      <!-- Stats Grid (White Cards with Cascading Staggered v-reveal) -->
       <div class="grid grid-cols-4 gap-2 mb-10">
         <div 
           v-reveal:zoom="{ delay: 100 }"
@@ -60,12 +59,10 @@
         </div>
       </div>
 
-      <!-- Wish Form (Crisp White Card with 3D Flip v-reveal) -->
       <div 
         v-reveal:flip="{ delay: 150 }" 
         class="bg-alabaster p-6 sm:p-8 rounded-3xl border border-[#e8e3d8] shadow-sm text-left mb-12 relative overflow-hidden hover:shadow-md transition-shadow duration-300"
       >
-        <!-- Corner Botanicals -->
         <BotanicalCorner customClass="absolute top-2.5 left-2.5 opacity-35" />
         <BotanicalCorner customClass="absolute bottom-2.5 right-2.5 transform rotate-180 opacity-35" />
 
@@ -146,7 +143,6 @@
         </form>
       </div>
 
-      <!-- Wishes List with v-reveal -->
       <div v-reveal="{ delay: 150 }" class="text-left">
         <h3 class="font-italiana text-2xl text-charcoal-900 font-normal mb-6 text-center">
           Daftar Ucapan ({{ totalWishes }})
@@ -168,12 +164,10 @@
             :key="wish.id" 
             class="bg-alabaster p-4 rounded-2xl border border-[#e8e3d8] shadow-sm flex items-start gap-3.5 transition-all hover:border-gold-400"
           >
-            <!-- Avatar -->
             <div class="w-10 h-10 rounded-full bg-white border border-[#e0d9cb] text-gold-700 font-cinzel font-bold text-xs flex items-center justify-center flex-shrink-0 shadow-sm">
               {{ getInitials(wish.name) }}
             </div>
 
-            <!-- Content -->
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2 mb-1">
                 <h4 class="font-sans text-sm font-semibold text-charcoal-900 truncate">{{ wish.name }}</h4>
@@ -183,11 +177,9 @@
               </div>
               <p class="font-sans text-xs text-charcoal-700 leading-relaxed break-words">{{ wish.message }}</p>
               
-              <!-- Footer with time & Like button -->
               <div class="flex items-center justify-between mt-2 pt-1 border-t border-[#ede8df]">
                 <span class="font-sans text-[10px] text-charcoal-400">{{ formatDate(wish.created_at) }}</span>
                 
-                <!-- Love / Like Reaction Button -->
                 <button 
                   type="button"
                   class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-sans font-medium transition-all duration-200 cursor-pointer"
@@ -205,7 +197,6 @@
             </div>
           </div>
 
-          <!-- Load More Button -->
           <div v-if="hasMore" class="text-center pt-4">
             <button 
               id="btn-load-more-wishes"
@@ -247,7 +238,6 @@ const isSubmitting = ref(false)
 const successMessage = ref('')
 const errorMessage = ref('')
 
-// Track liked wish IDs in localStorage
 const likedWishesSet = ref(new Set())
 
 const loadLikedWishes = () => {
@@ -266,15 +256,13 @@ const isWishLiked = (id) => {
 }
 
 const handleLike = async (wish) => {
-  if (isWishLiked(wish.id)) return // Already liked
+  if (isWishLiked(wish.id)) return
 
   try {
-    // Optimistic update
     wish.likes = (wish.likes || 0) + 1
     likedWishesSet.value.add(wish.id)
     localStorage.setItem('rz_liked_wishes', JSON.stringify([...likedWishesSet.value]))
 
-    // Send API request
     const res = await wishesApi.likeWish(wish.id)
     if (res.data && res.data.likes !== undefined) {
       wish.likes = res.data.likes
@@ -388,8 +376,7 @@ const handleSubmit = async () => {
 
     successMessage.value = 'Terima kasih atas doa restu Anda!'
     form.message = ''
-    
-    // Trigger celebratory gold confetti
+
     fireGoldConfetti()
 
     if (res.data && res.data.data) {
@@ -435,7 +422,6 @@ const getBadgeClass = (val) => {
   }
 }
 
-// Display date explicitly formatted as WIB time
 const formatDate = (dateStr) => {
   if (!dateStr) return ''
   try {

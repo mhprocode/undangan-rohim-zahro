@@ -28,7 +28,6 @@
         </div>
       </div>
 
-      <!-- Countdown Grid with Cascading Staggered v-reveal -->
       <div v-if="!isFinished" class="grid grid-cols-4 gap-2.5 sm:gap-3 mb-12">
         <div 
           v-reveal:zoom="{ delay: 100 }"
@@ -63,12 +62,10 @@
         Alhamdulillah, Acara Telah Berlangsung
       </div>
 
-      <!-- Event Details Card with 3D Flip v-reveal -->
       <div 
         v-reveal:flip="{ delay: 150 }" 
         class="bg-alabaster border border-[#e8e3d8] rounded-3xl p-8 mb-8 text-center space-y-5 shadow-sm hover:shadow-md transition-shadow duration-300 relative overflow-hidden"
       >
-        <!-- Corner Floral Ornaments -->
         <BotanicalCorner customClass="absolute top-2.5 left-2.5 opacity-40" />
         <BotanicalCorner customClass="absolute bottom-2.5 right-2.5 transform rotate-180 opacity-40" />
 
@@ -113,7 +110,6 @@
         </p>
       </div>
 
-      <!-- Google Calendar Action with v-reveal -->
       <div v-reveal:fade-up="{ delay: 200 }">
         <a 
           :href="calendarUrl" 

@@ -1,27 +1,20 @@
 <template>
-  <!-- Dedicated Admin & Couple Portal (/admin) -->
   <AdminPage v-if="isAdminRoute" />
 
-  <!-- Public Wedding Invitation -->
   <div v-else class="min-h-screen relative w-full bg-[#faf9f6]">
-    <!-- Cover / Opening Page -->
     <CoverPage @open="handleOpenInvitation" />
 
-    <!-- Main Invitation Structure -->
     <div 
       class="flex flex-col md:flex-row min-h-screen w-full transition-opacity duration-1000 ease-out"
       :class="isOpened ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'"
     >
-      <!-- Left Desktop Sticky Side (White Luxury Aesthetic) -->
       <aside class="hidden md:flex sticky top-0 h-screen w-7/12 items-center justify-center bg-[#f5f3ee] overflow-hidden relative" aria-label="Informasi Mempelai">
         <img src="/galeri/depan.jpeg" alt="Rohim & Zahro" class="absolute inset-0 w-full h-full object-cover opacity-15 filter blur-[1px] scale-105" />
         <div class="absolute inset-0 bg-gradient-to-r from-white/70 via-transparent to-white/40"></div>
 
-        <!-- Frame border -->
         <div class="absolute inset-10 border border-[#e2dcd2] pointer-events-none"></div>
         <div class="absolute inset-12 border border-[#c5a059]/30 pointer-events-none"></div>
 
-        <!-- Decorative Card on Desktop -->
         <div 
           v-reveal:zoom="{ delay: 200 }"
           class="relative z-10 text-center p-14 max-w-lg bg-white/95 backdrop-blur-xl border border-[#e5dfd3] rounded-3xl shadow-[0_15px_40px_rgba(0,0,0,0.04)] overflow-hidden"
@@ -58,7 +51,6 @@
         </div>
       </aside>
 
-      <!-- Right Scrollable Content -->
       <main class="w-full md:w-5/12 min-h-screen bg-white md:shadow-[-15px_0_35px_-5px_rgba(0,0,0,0.06)] border-l border-[#ece8df]">
         <HeroSection />
         <CoupleSection />
@@ -71,13 +63,10 @@
       </main>
     </div>
 
-    <!-- Soft Jasmine Falling Petals Animation & Toggle -->
     <FallingPetals v-if="isOpened" />
 
-    <!-- Floating Audio Equalizer Mini Player -->
     <MusicButton v-if="isOpened" />
 
-    <!-- Mobile Bottom Navigation -->
     <MobileNav v-if="isOpened" />
   </div>
 </template>
@@ -124,4 +113,3 @@ const handleOpenInvitation = () => {
   playMusic()
 }
 </script>
-

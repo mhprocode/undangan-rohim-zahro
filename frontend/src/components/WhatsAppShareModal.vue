@@ -5,7 +5,6 @@
     @click.self="closeModal"
   >
     <div class="relative w-full max-w-lg bg-white rounded-3xl border border-[#e5dfd3] shadow-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
-      <!-- Close Button -->
       <button 
         type="button" 
         class="absolute top-5 right-5 w-9 h-9 rounded-full bg-alabaster border border-[#e0d9cb] text-charcoal-600 hover:text-charcoal-900 flex items-center justify-center transition-colors cursor-pointer"
@@ -15,7 +14,6 @@
         <i class="fa-solid fa-xmark text-sm"></i>
       </button>
 
-      <!-- Modal Header -->
       <div class="text-center mb-6">
         <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center text-xl">
           <i class="fa-brands fa-whatsapp"></i>
@@ -28,7 +26,6 @@
         </p>
       </div>
 
-      <!-- Input Form -->
       <div class="space-y-4 mb-6">
         <div>
           <label class="block font-cinzel text-xs font-semibold text-charcoal-800 mb-1">
@@ -58,7 +55,6 @@
         </div>
       </div>
 
-      <!-- Message Preview Box -->
       <div class="mb-6">
         <div class="flex items-center justify-between mb-1.5">
           <span class="font-cinzel text-xs font-semibold text-charcoal-700">Preview Pesan WhatsApp:</span>
@@ -69,9 +65,7 @@
         </div>
       </div>
 
-      <!-- Action Buttons -->
       <div class="space-y-2.5">
-        <!-- Send via WhatsApp -->
         <a 
           :href="whatsappUrl" 
           target="_blank" 
@@ -82,7 +76,6 @@
           Kirim via WhatsApp
         </a>
 
-        <!-- Copy Message -->
         <button 
           type="button" 
           class="w-full py-2.5 px-5 rounded-full bg-white border border-[#d5cfc4] hover:border-gold-500 text-charcoal-700 font-cinzel text-xs font-semibold tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer"
@@ -92,7 +85,6 @@
           {{ isCopied ? 'Pesan Berhasil Disalin!' : 'Salin Pesan Lengkap' }}
         </button>
 
-        <!-- Copy Link Only -->
         <button 
           type="button" 
           class="w-full py-2 px-5 rounded-full text-[11px] text-charcoal-500 hover:text-gold-700 font-sans transition-colors cursor-pointer"
@@ -127,19 +119,16 @@ const closeModal = () => {
   emit('close')
 }
 
-// Generate path parameter e.g. "urip+a15" or "budi+santoso"
 const formattedGuestPath = computed(() => {
   const trimmed = guestInput.value.trim()
   if (!trimmed) return ''
   return trimmed.replace(/\s+/g, '+')
 })
 
-// Guest display name in message
 const displayGuestName = computed(() => {
   return guestInput.value.trim() || 'Bapak/Ibu/Saudara/i'
 })
 
-// Base domain/URL of current site
 const baseUrl = computed(() => {
   if (typeof window !== 'undefined') {
     return window.location.origin
@@ -147,7 +136,6 @@ const baseUrl = computed(() => {
   return 'https://rohim-zahro.kenangan.web.id'
 })
 
-// Generated link
 const generatedLink = computed(() => {
   if (formattedGuestPath.value) {
     return `${baseUrl.value}/${formattedGuestPath.value}`
@@ -155,7 +143,6 @@ const generatedLink = computed(() => {
   return baseUrl.value
 })
 
-// Polite islamic invitation message
 const formattedMessage = computed(() => {
   return `Assalamu’alaikum Warahmatullahi Wabarakatuh.
 
@@ -180,7 +167,6 @@ Hormat kami yang berbahagia,
 *Rohim & Zahro*`
 })
 
-// WhatsApp Direct URL
 const whatsappUrl = computed(() => {
   let phone = phoneInput.value.trim().replace(/\D/g, '')
   if (phone.startsWith('0')) {
