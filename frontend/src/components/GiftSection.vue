@@ -48,7 +48,7 @@
             v-reveal:fade-up="{ delay: 400 }"
             class="font-cinzel text-2xl font-bold text-charcoal-900 tracking-widest my-1"
           >
-            2010529053
+            1789709294
           </p>
           <p 
             v-reveal:fade-up="{ delay: 480 }"
@@ -61,7 +61,7 @@
             <button 
               type="button" 
               class="btn-white-gold text-xs py-2 px-5 hover:shadow-md transition-all active:scale-95"
-              @click="copyAccount('2010529053', 'bni')"
+              @click="copyAccount('1789709294', 'bni')"
             >
               <i :class="copiedId === 'bni' ? 'fa-solid fa-check text-emerald-600' : 'fa-regular fa-copy text-gold-600'" class="mr-1.5"></i>
               {{ copiedId === 'bni' ? 'Berhasil Disalin!' : 'Salin Rekening' }}

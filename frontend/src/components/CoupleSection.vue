@@ -57,9 +57,15 @@
           </h3>
           <p 
             v-reveal:fade-up="{ delay: 440 }"
-            class="font-cinzel text-xs text-gold-700 font-semibold tracking-widest uppercase"
+            class="font-cinzel text-xs text-gold-700 font-semibold tracking-widest uppercase mb-2"
           >
             Mempelai Pria
+          </p>
+          <p 
+            v-reveal:fade-up="{ delay: 500 }"
+            class="font-sans text-xs sm:text-sm text-charcoal-600 leading-relaxed max-w-xs"
+          >
+            Putra Bapak Madun (Almarhum) &amp; Ibu Siti Hotijah
           </p>
         </div>
 
@@ -102,9 +108,15 @@
           </h3>
           <p 
             v-reveal:fade-up="{ delay: 500 }"
-            class="font-cinzel text-xs text-gold-700 font-semibold tracking-widest uppercase"
+            class="font-cinzel text-xs text-gold-700 font-semibold tracking-widest uppercase mb-2"
           >
             Mempelai Wanita
+          </p>
+          <p 
+            v-reveal:fade-up="{ delay: 560 }"
+            class="font-sans text-xs sm:text-sm text-charcoal-600 leading-relaxed max-w-xs"
+          >
+            Putri Bapak Mistali &amp; Ibu Sumiati
           </p>
         </div>
       </div>
