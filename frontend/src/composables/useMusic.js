@@ -4,7 +4,7 @@ const isPlaying = ref(false)
 let audioElement = null
 
 export function useMusic() {
-  const initAudio = (src = '/musik.mp3') => {
+  const initAudio = (src = '/musik.mp3?v=20260929') => {
     if (!audioElement) {
       audioElement = new Audio(src)
       audioElement.loop = true
@@ -16,6 +16,8 @@ export function useMusic() {
       audioElement.addEventListener('pause', () => {
         isPlaying.value = false
       })
+    } else if (src && !audioElement.src.includes(src)) {
+      audioElement.src = src
     }
   }
 

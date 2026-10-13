@@ -21,7 +21,7 @@ router.get('/', (req, res) => {
   try {
     const db = getDatabase();
     const page = Math.max(1, parseInt(req.query.page) || 1);
-    const perPage = Math.min(50, Math.max(1, parseInt(req.query.per_page) || 20));
+    const perPage = Math.min(200, Math.max(1, parseInt(req.query.per_page) || 20));
     const offset = (page - 1) * perPage;
 
     const total = db.prepare('SELECT COUNT(*) as count FROM wishes').get().count;
@@ -131,16 +131,18 @@ router.post('/:id/like', (req, res) => {
 
 router.post('/admin/verify', (req, res) => {
   const { password } = req.body;
-  if (password === 'rohimzahro') {
+  const expectedPassword = process.env.ADMIN_PASSWORD || '150124';
+  if (password === expectedPassword) {
     return res.json({ success: true, message: 'Password admin valid' });
   }
-  return res.status(401).json({ success: false, error: 'Password admin salah' });
+  return res.status(401).json({ success: false, error: 'Kata sandi admin salah. Silakan coba kembali.' });
 });
 
 router.delete('/:id', (req, res) => {
   try {
     const adminKey = req.headers['x-admin-key'] || req.headers['authorization']?.replace(/^Bearer\s+/i, '');
-    if (adminKey !== 'rohimzahro') {
+    const expectedPassword = process.env.ADMIN_PASSWORD || '150124';
+    if (adminKey !== expectedPassword) {
       return res.status(401).json({ error: 'Akses ditolak: Password admin tidak valid' });
     }
 

@@ -3,15 +3,14 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: undangan-backend
+    container_name: undangan-backend-urip
     restart: unless-stopped
-    ports:
-      - "3000:3000"
     environment:
       - PORT=3000
       - DB_PATH=/data/undangan.db
       - NODE_ENV=production
       - TZ=Asia/Jakarta
+      - ADMIN_PASSWORD=150124
     volumes:
       - ./data:/data
     networks:
@@ -21,10 +20,10 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: undangan-frontend
+    container_name: undangan-frontend-urip
     restart: unless-stopped
     ports:
-      - "7890:80"
+      - "7899:80"
     environment:
       - TZ=Asia/Jakarta
     depends_on:

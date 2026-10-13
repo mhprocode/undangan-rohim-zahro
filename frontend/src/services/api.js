@@ -31,7 +31,7 @@ export const wishesApi = {
     return apiClient.post('/wishes/admin/verify', { password })
   },
 
-  deleteWish(id, adminPassword = 'rohimzahro') {
+  deleteWish(id, adminPassword = '150124') {
     return apiClient.delete(`/wishes/${id}`, {
       headers: {
         'x-admin-key': adminPassword
